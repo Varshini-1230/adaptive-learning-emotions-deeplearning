@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Classroom Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Smart Classroom Dashboard</h1>
+        </header>
+        <main>
+            <section class="emotion-display">
+                <h2>Current Emotion</h2>
+                <div id="emotion-box">Loading...</div>
+            </section>
+            <section class="suggestion-display">
+                <h2>Suggestion for Teacher</h2>
+                <div id="suggestion-box">Awaiting analysis...</div>
+            </section>
+        </main>
+    </div>
+    <script>
+        var socket = io();
+        socket.on("update_dashboard", function(data) {
+            document.getElementById("emotion-box").textContent = data.emotion;
+            document.getElementById("suggestion-box").textContent = data.suggestion;
+        });
+    </script>
+</body>
+</html>
